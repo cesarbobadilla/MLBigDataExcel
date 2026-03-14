@@ -1,0 +1,33 @@
+🚀 Integración de Excel con Inteligencia Artificial (PHP API)
+Este proyecto permite conectar la potencia de cálculo de Excel con un motor de clasificación o procesamiento en la nube utilizando PHP. 
+A través de funciones nativas de Excel, enviamos datos a un servidor y recibimos una respuesta categorizada de forma instantánea.
+
+Implemente su servidor en su hosting u otro servicio como replit usando el archivo index.php adjunto en la presentación
+
+📋 Requisitos Previos
+
+- Un servicio de hosting web o una cuenta en Replit.
+- Microsoft Excel (Versión 2013 o superior para Windows).
+- Conexión a internet estable.
+
+🛠️ Paso 1: Configuración del Servidor (Back-end)
+
+- Copia el archivo index.php de este repositorio
+
+📊 Paso 2: Implementación en Microsoft Excel
+
+- Una vez que tu servidor esté en línea (ej. https://tu-proyecto.replit.app/index.php), sigue estos pasos en tu hoja de cálculo:
+- Coloca el texto que deseas consultar en una celda (por ejemplo, la D3).
+- En la celda donde quieres obtener el resultado, pega la siguiente fórmula:
+
+=XMLFILTRO(SERVICIOWEB("https://tuservidor.com/index.php?desc=" & URLCODIF(D3)); "//tipo")
+
+🔍 Desglose de la fórmula:
+
+- URLCODIF(D3): Convierte el texto de la celda D3 a un formato seguro para URLs (reemplaza espacios y caracteres especiales).
+- SERVICIOWEB(...): Realiza la petición HTTP GET a tu servidor PHP y descarga el contenido XML.
+- XMLFILTRO(..., "//tipo"): Extrae específicamente el valor que se encuentra dentro de las etiquetas <tipo> del XML recibido.
+
+💡 Tips de Optimización
+
+- Manejo de Errores: Puedes envolver la fórmula en un =SI.ERROR(fórmula; "Cargando...") para evitar que se muestren mensajes de error mientras la API responde.
